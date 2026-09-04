@@ -5,9 +5,12 @@ export interface RiskZone {
   name: string;
   district: string;
   state: string;
-  /** normalized map coords 0-100 */
+  /** normalized map coords 0-100 (legacy schematic map) */
   x: number;
   y: number;
+  /** real world coordinates */
+  lat: number;
+  lng: number;
   riskScore: number;
   probability: number;
   rainfall: number;
@@ -40,16 +43,16 @@ export const RISK_META: Record<
 };
 
 export const zones: RiskZone[] = [
-  { id: "z1", name: "West Sikkim — NH-10 Section", district: "West Sikkim", state: "Sikkim", x: 22, y: 26, riskScore: 91, probability: 0.89, rainfall: 190, soilMoisture: 88, slope: 42, elevation: 1450, population: 2500, road: "Blocked", history: 6, trend: 18 },
-  { id: "z2", name: "Tamenglong Ridge", district: "Tamenglong", state: "Manipur", x: 72, y: 62, riskScore: 86, probability: 0.84, rainfall: 168, soilMoisture: 82, slope: 39, elevation: 1180, population: 1800, road: "At risk", history: 4, trend: 11 },
-  { id: "z3", name: "Sohra Slope Corridor", district: "East Khasi Hills", state: "Meghalaya", x: 44, y: 70, riskScore: 74, probability: 0.71, rainfall: 152, soilMoisture: 79, slope: 35, elevation: 1290, population: 940, road: "Partially blocked", history: 5, trend: 7 },
-  { id: "z4", name: "Dibang Valley Cutting", district: "Dibang Valley", state: "Arunachal Pradesh", x: 82, y: 22, riskScore: 63, probability: 0.61, rainfall: 118, soilMoisture: 71, slope: 33, elevation: 1720, population: 620, road: "At risk", history: 3, trend: 5 },
-  { id: "z5", name: "Kohima Bypass Hill", district: "Kohima", state: "Nagaland", x: 66, y: 41, riskScore: 52, probability: 0.5, rainfall: 96, soilMoisture: 64, slope: 28, elevation: 1490, population: 1300, road: "Open", history: 2, trend: -3 },
-  { id: "z6", name: "Aizawl South Face", district: "Aizawl", state: "Mizoram", x: 58, y: 84, riskScore: 44, probability: 0.42, rainfall: 82, soilMoisture: 58, slope: 31, elevation: 1130, population: 2100, road: "Open", history: 2, trend: 4 },
-  { id: "z7", name: "Haflong Rail Curve", district: "Dima Hasao", state: "Assam", x: 38, y: 52, riskScore: 34, probability: 0.33, rainfall: 61, soilMoisture: 49, slope: 24, elevation: 680, population: 1450, road: "Open", history: 3, trend: -6 },
-  { id: "z8", name: "Ukhrul Foothills", district: "Ukhrul", state: "Manipur", x: 86, y: 74, riskScore: 17, probability: 0.16, rainfall: 28, soilMoisture: 34, slope: 16, elevation: 920, population: 500, road: "Open", history: 0, trend: -2 },
-  { id: "z9", name: "Gangtok North Ridge", district: "Gangtok", state: "Sikkim", x: 30, y: 14, riskScore: 58, probability: 0.56, rainfall: 108, soilMoisture: 68, slope: 30, elevation: 1620, population: 3200, road: "At risk", history: 3, trend: 9 },
-  { id: "z10", name: "Tura Belt", district: "West Garo Hills", state: "Meghalaya", x: 18, y: 62, riskScore: 26, probability: 0.25, rainfall: 44, soilMoisture: 41, slope: 19, elevation: 460, population: 780, road: "Open", history: 1, trend: 1 },
+  { id: "z1", lat: 27.28, lng: 88.22, name: "West Sikkim — NH-10 Section", district: "West Sikkim", state: "Sikkim", x: 22, y: 26, riskScore: 91, probability: 0.89, rainfall: 190, soilMoisture: 88, slope: 42, elevation: 1450, population: 2500, road: "Blocked", history: 6, trend: 18 },
+  { id: "z2", lat: 24.99, lng: 93.5, name: "Tamenglong Ridge", district: "Tamenglong", state: "Manipur", x: 72, y: 62, riskScore: 86, probability: 0.84, rainfall: 168, soilMoisture: 82, slope: 39, elevation: 1180, population: 1800, road: "At risk", history: 4, trend: 11 },
+  { id: "z3", lat: 25.27, lng: 91.73, name: "Sohra Slope Corridor", district: "East Khasi Hills", state: "Meghalaya", x: 44, y: 70, riskScore: 74, probability: 0.71, rainfall: 152, soilMoisture: 79, slope: 35, elevation: 1290, population: 940, road: "Partially blocked", history: 5, trend: 7 },
+  { id: "z4", lat: 28.7, lng: 95.9, name: "Dibang Valley Cutting", district: "Dibang Valley", state: "Arunachal Pradesh", x: 82, y: 22, riskScore: 63, probability: 0.61, rainfall: 118, soilMoisture: 71, slope: 33, elevation: 1720, population: 620, road: "At risk", history: 3, trend: 5 },
+  { id: "z5", lat: 25.67, lng: 94.11, name: "Kohima Bypass Hill", district: "Kohima", state: "Nagaland", x: 66, y: 41, riskScore: 52, probability: 0.5, rainfall: 96, soilMoisture: 64, slope: 28, elevation: 1490, population: 1300, road: "Open", history: 2, trend: -3 },
+  { id: "z6", lat: 23.7, lng: 92.72, name: "Aizawl South Face", district: "Aizawl", state: "Mizoram", x: 58, y: 84, riskScore: 44, probability: 0.42, rainfall: 82, soilMoisture: 58, slope: 31, elevation: 1130, population: 2100, road: "Open", history: 2, trend: 4 },
+  { id: "z7", lat: 25.17, lng: 93.02, name: "Haflong Rail Curve", district: "Dima Hasao", state: "Assam", x: 38, y: 52, riskScore: 34, probability: 0.33, rainfall: 61, soilMoisture: 49, slope: 24, elevation: 680, population: 1450, road: "Open", history: 3, trend: -6 },
+  { id: "z8", lat: 25.1, lng: 94.36, name: "Ukhrul Foothills", district: "Ukhrul", state: "Manipur", x: 86, y: 74, riskScore: 17, probability: 0.16, rainfall: 28, soilMoisture: 34, slope: 16, elevation: 920, population: 500, road: "Open", history: 0, trend: -2 },
+  { id: "z9", lat: 27.34, lng: 88.61, name: "Gangtok North Ridge", district: "Gangtok", state: "Sikkim", x: 30, y: 14, riskScore: 58, probability: 0.56, rainfall: 108, soilMoisture: 68, slope: 30, elevation: 1620, population: 3200, road: "At risk", history: 3, trend: 9 },
+  { id: "z10", lat: 25.51, lng: 90.21, name: "Tura Belt", district: "West Garo Hills", state: "Meghalaya", x: 18, y: 62, riskScore: 26, probability: 0.25, rainfall: 44, soilMoisture: 41, slope: 19, elevation: 460, population: 780, road: "Open", history: 1, trend: 1 },
 ];
 
 export const contributors = [

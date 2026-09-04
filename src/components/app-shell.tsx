@@ -12,9 +12,12 @@ import {
   Mountain,
   Menu,
   X,
+  Moon,
+  Sun,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { useTheme } from "@/hooks/use-theme";
 
 const nav = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -39,6 +42,7 @@ export function AppShell({
   actions?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const { isDark, toggle } = useTheme();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   return (
@@ -123,6 +127,14 @@ export function AppShell({
             </div>
             <div className="ml-auto flex items-center gap-2 sm:gap-3">
               {actions}
+              <button
+                onClick={toggle}
+                className="grid size-10 place-items-center rounded-xl border border-border bg-card transition-colors hover:bg-accent"
+                aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+                title={isDark ? "Light mode" : "Dark mode"}
+              >
+                {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+              </button>
               <Link
                 to="/alerts"
                 className="relative grid size-10 place-items-center rounded-xl border border-border bg-card transition-colors hover:bg-accent"
