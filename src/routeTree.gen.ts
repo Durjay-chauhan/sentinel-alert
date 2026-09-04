@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AiRiskRouteImport } from './routes/ai-risk'
+import { Route as AlertsRouteImport } from './routes/alerts'
+import { Route as CitizenRouteImport } from './routes/citizen'
+import { Route as PriorityRouteImport } from './routes/priority'
+import { Route as ReportRouteImport } from './routes/report'
+import { Route as RiskMapRouteImport } from './routes/risk-map'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AiRiskRoute = AiRiskRouteImport.update({
+  id: '/ai-risk',
+  path: '/ai-risk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlertsRoute = AlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CitizenRoute = CitizenRouteImport.update({
+  id: '/citizen',
+  path: '/citizen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PriorityRoute = PriorityRouteImport.update({
+  id: '/priority',
+  path: '/priority',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportRoute = ReportRouteImport.update({
+  id: '/report',
+  path: '/report',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiskMapRoute = RiskMapRouteImport.update({
+  id: '/risk-map',
+  path: '/risk-map',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ai-risk': typeof AiRiskRoute
+  '/alerts': typeof AlertsRoute
+  '/citizen': typeof CitizenRoute
+  '/priority': typeof PriorityRoute
+  '/report': typeof ReportRoute
+  '/risk-map': typeof RiskMapRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ai-risk': typeof AiRiskRoute
+  '/alerts': typeof AlertsRoute
+  '/citizen': typeof CitizenRoute
+  '/priority': typeof PriorityRoute
+  '/report': typeof ReportRoute
+  '/risk-map': typeof RiskMapRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ai-risk': typeof AiRiskRoute
+  '/alerts': typeof AlertsRoute
+  '/citizen': typeof CitizenRoute
+  '/priority': typeof PriorityRoute
+  '/report': typeof ReportRoute
+  '/risk-map': typeof RiskMapRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/ai-risk'
+    | '/alerts'
+    | '/citizen'
+    | '/priority'
+    | '/report'
+    | '/risk-map'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/ai-risk'
+    | '/alerts'
+    | '/citizen'
+    | '/priority'
+    | '/report'
+    | '/risk-map'
+  id:
+    | '__root__'
+    | '/'
+    | '/ai-risk'
+    | '/alerts'
+    | '/citizen'
+    | '/priority'
+    | '/report'
+    | '/risk-map'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AiRiskRoute: typeof AiRiskRoute
+  AlertsRoute: typeof AlertsRoute
+  CitizenRoute: typeof CitizenRoute
+  PriorityRoute: typeof PriorityRoute
+  ReportRoute: typeof ReportRoute
+  RiskMapRoute: typeof RiskMapRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ai-risk': {
+      id: '/ai-risk'
+      path: '/ai-risk'
+      fullPath: '/ai-risk'
+      preLoaderRoute: typeof AiRiskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alerts': {
+      id: '/alerts'
+      path: '/alerts'
+      fullPath: '/alerts'
+      preLoaderRoute: typeof AlertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/citizen': {
+      id: '/citizen'
+      path: '/citizen'
+      fullPath: '/citizen'
+      preLoaderRoute: typeof CitizenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/priority': {
+      id: '/priority'
+      path: '/priority'
+      fullPath: '/priority'
+      preLoaderRoute: typeof PriorityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/report': {
+      id: '/report'
+      path: '/report'
+      fullPath: '/report'
+      preLoaderRoute: typeof ReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/risk-map': {
+      id: '/risk-map'
+      path: '/risk-map'
+      fullPath: '/risk-map'
+      preLoaderRoute: typeof RiskMapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AiRiskRoute: AiRiskRoute,
+  AlertsRoute: AlertsRoute,
+  CitizenRoute: CitizenRoute,
+  PriorityRoute: PriorityRoute,
+  ReportRoute: ReportRoute,
+  RiskMapRoute: RiskMapRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
