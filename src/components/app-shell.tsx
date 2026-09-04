@@ -22,6 +22,7 @@ const nav = [
   { to: "/priority", label: "Emergency Priority", icon: ListOrdered },
   { to: "/alerts", label: "Alert Center", icon: Siren },
   { to: "/report", label: "Field Report + Vision", icon: FileImage },
+  { to: "/emergency", label: "Emergency Contacts", icon: PhoneCall },
   { to: "/citizen", label: "Citizen App", icon: Smartphone },
 ] as const;
 
