@@ -132,9 +132,40 @@ function PriorityPage() {
               value={selected.population.toLocaleString("en-IN")}
               icon={<Users className="size-3.5" />}
             />
-            <Metric label="Road status" value={selected.road} icon={<RouteIcon className="size-3.5" />} />
+            <Metric
+              label="People at risk"
+              value={peopleAffected(selected).toLocaleString("en-IN")}
+              icon={<Users className="size-3.5" />}
+            />
             <Metric label="Nearest hospital" value="8.2 km" icon={<Hospital className="size-3.5" />} />
             <Metric label="Response team" value="4.6 km" icon={<Ambulance className="size-3.5" />} />
+          </div>
+
+          <div className="mt-4 rounded-xl border border-border/70 p-4">
+            <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+              <RouteIcon className="size-3.5" /> Highway / road affected
+            </div>
+            <div className="mt-1 flex flex-wrap items-center gap-2">
+              <span className="text-sm font-bold">{HIGHWAY[selected.id] ?? "Local road"}</span>
+              <span
+                className="rounded-md px-2 py-0.5 text-[10px] font-bold"
+                style={{
+                  color: ROAD_STYLE[selected.road].token,
+                  backgroundColor: `color-mix(in oklab, ${ROAD_STYLE[selected.road].token} 14%, transparent)`,
+                }}
+              >
+                {ROAD_STYLE[selected.road].text}
+              </span>
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              {selected.road === "Blocked"
+                ? "Carriageway impassable — divert traffic and dispatch clearance machinery immediately."
+                : selected.road === "Partially blocked"
+                  ? "Single-lane movement only — convoy control and debris clearance required."
+                  : selected.road === "At risk"
+                    ? "Slope instability near the alignment — keep patrol units on standby."
+                    : "Corridor open — routine monitoring during rainfall spells."}
+            </p>
           </div>
 
           <div className="mt-5 space-y-2">
