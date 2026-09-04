@@ -82,11 +82,33 @@ function PriorityPage() {
                         <div className="font-semibold">{z.name}</div>
                         <div className="text-[11px] text-muted-foreground">{z.state}</div>
                       </td>
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-2 text-xs font-semibold">
+                          <RouteIcon className="size-3.5 text-muted-foreground" />
+                          {HIGHWAY[z.id] ?? "Local road"}
+                        </div>
+                      </td>
                       <td className="num px-4 py-3 font-bold" style={{ color: riskColor(level) }}>
                         {z.riskScore}
                       </td>
                       <td className="num px-4 py-3">{z.population.toLocaleString("en-IN")}</td>
-                      <td className="px-4 py-3 text-xs">{z.road}</td>
+                      <td
+                        className="num px-4 py-3 font-semibold"
+                        style={{ color: ROAD_STYLE[z.road].token }}
+                      >
+                        {peopleAffected(z).toLocaleString("en-IN")}
+                      </td>
+                      <td className="px-4 py-3">
+                        <span
+                          className="rounded-md px-2 py-0.5 text-[10px] font-bold"
+                          style={{
+                            color: ROAD_STYLE[z.road].token,
+                            backgroundColor: `color-mix(in oklab, ${ROAD_STYLE[z.road].token} 14%, transparent)`,
+                          }}
+                        >
+                          {ROAD_STYLE[z.road].text}
+                        </span>
+                      </td>
                     </tr>
                   );
                 })}
