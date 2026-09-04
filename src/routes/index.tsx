@@ -11,6 +11,7 @@ import {
 import { ArrowUpRight, CloudRain, Droplets, Radio, TriangleAlert } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { RiskMap } from "@/components/risk-map";
+import { RoadStatusPanel, RoadTicker } from "@/components/road-ticker";
 import { RiskBadge, riskColor } from "@/components/risk-ui";
 import { alerts, forecast, levelOf, riskTrend, stats, zones } from "@/lib/mock-data";
 
@@ -50,7 +51,9 @@ function Dashboard() {
         </Link>
       }
     >
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <RoadTicker />
+
+      <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((s) => (
           <div key={s.label} className="panel p-5 transition-shadow hover:shadow-lift">
             <div className="flex items-start justify-between">
@@ -186,6 +189,10 @@ function Dashboard() {
             </p>
           </div>
         </div>
+      </div>
+
+      <div className="mt-5">
+        <RoadStatusPanel />
       </div>
 
       <div className="mt-5 grid gap-5 xl:grid-cols-[1fr_1.2fr]">
