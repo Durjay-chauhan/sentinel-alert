@@ -38,7 +38,7 @@ export default function IndiaMap({
   layers: Record<string, boolean>;
   isDark: boolean;
   onSelect: (z: RiskZone) => void;
-  selectedId?: string;
+  selectedId?: string | undefined;
 }) {
   const tiles = isDark
     ? {
