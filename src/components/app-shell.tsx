@@ -8,6 +8,7 @@ import {
   FileImage,
   Smartphone,
   Bell,
+  PhoneCall,
   Mountain,
   Menu,
   X,
