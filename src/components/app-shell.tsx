@@ -123,6 +123,14 @@ export function AppShell({
             </div>
             <div className="ml-auto flex items-center gap-2 sm:gap-3">
               {actions}
+              <button
+                onClick={toggle}
+                className="grid size-10 place-items-center rounded-xl border border-border bg-card transition-colors hover:bg-accent"
+                aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+                title={isDark ? "Light mode" : "Dark mode"}
+              >
+                {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+              </button>
               <Link
                 to="/alerts"
                 className="relative grid size-10 place-items-center rounded-xl border border-border bg-card transition-colors hover:bg-accent"
