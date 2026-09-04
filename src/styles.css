@@ -248,3 +248,12 @@
   color: var(--foreground) !important;
   border-color: var(--border) !important;
 }
+
+/* Live ticker marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+@utility animate-marquee {
+  animation: marquee 38s linear infinite;
+}
