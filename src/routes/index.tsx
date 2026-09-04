@@ -191,6 +191,10 @@ function Dashboard() {
         </div>
       </div>
 
+      <div className="mt-5">
+        <RoadStatusPanel />
+      </div>
+
       <div className="mt-5 grid gap-5 xl:grid-cols-[1fr_1.2fr]">
         <div className="panel p-5">
           <div className="flex items-center justify-between">
