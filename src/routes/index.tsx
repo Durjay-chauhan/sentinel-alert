@@ -11,6 +11,7 @@ import {
 import { ArrowUpRight, CloudRain, Droplets, Radio, TriangleAlert } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { RiskMap } from "@/components/risk-map";
+import { RoadStatusPanel, RoadTicker } from "@/components/road-ticker";
 import { RiskBadge, riskColor } from "@/components/risk-ui";
 import { alerts, forecast, levelOf, riskTrend, stats, zones } from "@/lib/mock-data";
 
