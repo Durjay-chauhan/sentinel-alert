@@ -50,9 +50,11 @@ function PriorityPage() {
                 <tr className="border-b border-border bg-muted/50 text-left text-[11px] uppercase tracking-widest text-muted-foreground">
                   <th className="px-4 py-3 font-semibold">Priority</th>
                   <th className="px-4 py-3 font-semibold">Zone</th>
+                  <th className="px-4 py-3 font-semibold">Highway / road</th>
                   <th className="px-4 py-3 font-semibold">Score</th>
                   <th className="px-4 py-3 font-semibold">Population</th>
-                  <th className="px-4 py-3 font-semibold">Road</th>
+                  <th className="px-4 py-3 font-semibold">People at risk</th>
+                  <th className="px-4 py-3 font-semibold">Road status</th>
                 </tr>
               </thead>
               <tbody>
