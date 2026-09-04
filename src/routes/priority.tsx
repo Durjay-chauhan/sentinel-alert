@@ -5,6 +5,7 @@ import { Ambulance, Hospital, Route as RouteIcon, Users } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { RiskBadge, riskColor } from "@/components/risk-ui";
 import { levelOf, zones } from "@/lib/mock-data";
+import { HIGHWAY, ROAD_STYLE, peopleAffected } from "@/components/road-ticker";
 
 export const Route = createFileRoute("/priority")({
   head: () => ({
@@ -49,9 +50,11 @@ function PriorityPage() {
                 <tr className="border-b border-border bg-muted/50 text-left text-[11px] uppercase tracking-widest text-muted-foreground">
                   <th className="px-4 py-3 font-semibold">Priority</th>
                   <th className="px-4 py-3 font-semibold">Zone</th>
+                  <th className="px-4 py-3 font-semibold">Highway / road</th>
                   <th className="px-4 py-3 font-semibold">Score</th>
                   <th className="px-4 py-3 font-semibold">Population</th>
-                  <th className="px-4 py-3 font-semibold">Road</th>
+                  <th className="px-4 py-3 font-semibold">People at risk</th>
+                  <th className="px-4 py-3 font-semibold">Road status</th>
                 </tr>
               </thead>
               <tbody>
@@ -79,11 +82,33 @@ function PriorityPage() {
                         <div className="font-semibold">{z.name}</div>
                         <div className="text-[11px] text-muted-foreground">{z.state}</div>
                       </td>
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-2 text-xs font-semibold">
+                          <RouteIcon className="size-3.5 text-muted-foreground" />
+                          {HIGHWAY[z.id] ?? "Local road"}
+                        </div>
+                      </td>
                       <td className="num px-4 py-3 font-bold" style={{ color: riskColor(level) }}>
                         {z.riskScore}
                       </td>
                       <td className="num px-4 py-3">{z.population.toLocaleString("en-IN")}</td>
-                      <td className="px-4 py-3 text-xs">{z.road}</td>
+                      <td
+                        className="num px-4 py-3 font-semibold"
+                        style={{ color: ROAD_STYLE[z.road].token }}
+                      >
+                        {peopleAffected(z).toLocaleString("en-IN")}
+                      </td>
+                      <td className="px-4 py-3">
+                        <span
+                          className="rounded-md px-2 py-0.5 text-[10px] font-bold"
+                          style={{
+                            color: ROAD_STYLE[z.road].token,
+                            backgroundColor: `color-mix(in oklab, ${ROAD_STYLE[z.road].token} 14%, transparent)`,
+                          }}
+                        >
+                          {ROAD_STYLE[z.road].text}
+                        </span>
+                      </td>
                     </tr>
                   );
                 })}
@@ -107,9 +132,40 @@ function PriorityPage() {
               value={selected.population.toLocaleString("en-IN")}
               icon={<Users className="size-3.5" />}
             />
-            <Metric label="Road status" value={selected.road} icon={<RouteIcon className="size-3.5" />} />
+            <Metric
+              label="People at risk"
+              value={peopleAffected(selected).toLocaleString("en-IN")}
+              icon={<Users className="size-3.5" />}
+            />
             <Metric label="Nearest hospital" value="8.2 km" icon={<Hospital className="size-3.5" />} />
             <Metric label="Response team" value="4.6 km" icon={<Ambulance className="size-3.5" />} />
+          </div>
+
+          <div className="mt-4 rounded-xl border border-border/70 p-4">
+            <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+              <RouteIcon className="size-3.5" /> Highway / road affected
+            </div>
+            <div className="mt-1 flex flex-wrap items-center gap-2">
+              <span className="text-sm font-bold">{HIGHWAY[selected.id] ?? "Local road"}</span>
+              <span
+                className="rounded-md px-2 py-0.5 text-[10px] font-bold"
+                style={{
+                  color: ROAD_STYLE[selected.road].token,
+                  backgroundColor: `color-mix(in oklab, ${ROAD_STYLE[selected.road].token} 14%, transparent)`,
+                }}
+              >
+                {ROAD_STYLE[selected.road].text}
+              </span>
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              {selected.road === "Blocked"
+                ? "Carriageway impassable — divert traffic and dispatch clearance machinery immediately."
+                : selected.road === "Partially blocked"
+                  ? "Single-lane movement only — convoy control and debris clearance required."
+                  : selected.road === "At risk"
+                    ? "Slope instability near the alignment — keep patrol units on standby."
+                    : "Corridor open — routine monitoring during rainfall spells."}
+            </p>
           </div>
 
           <div className="mt-5 space-y-2">

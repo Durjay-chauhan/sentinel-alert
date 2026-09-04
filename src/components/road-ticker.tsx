@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { levelOf, zones, type RiskZone } from "@/lib/mock-data";
 import { riskColor } from "@/components/risk-ui";
 
-const HIGHWAY: Record<string, string> = {
+export const HIGHWAY: Record<string, string> = {
   z1: "NH-10 (Siliguri–Gangtok)",
   z2: "NH-37 Tamenglong link",
   z3: "NH-6 Sohra corridor",
@@ -16,14 +16,14 @@ const HIGHWAY: Record<string, string> = {
   z10: "NH-217 Tura belt",
 };
 
-const ROAD_STYLE = {
+export const ROAD_STYLE = {
   Blocked: { icon: Ban, token: "var(--risk-critical)", text: "BLOCKED" },
   "Partially blocked": { icon: CircleAlert, token: "var(--risk-very-high)", text: "PARTIALLY BLOCKED" },
   "At risk": { icon: TriangleAlert, token: "var(--risk-high)", text: "AT RISK" },
   Open: { icon: CheckCircle2, token: "var(--risk-low)", text: "OPEN" },
 } as const;
 
-function peopleAffected(z: RiskZone) {
+export function peopleAffected(z: RiskZone) {
   const factor =
     z.road === "Blocked" ? 1 : z.road === "Partially blocked" ? 0.6 : z.road === "At risk" ? 0.35 : 0.05;
   return Math.round(z.population * factor);
