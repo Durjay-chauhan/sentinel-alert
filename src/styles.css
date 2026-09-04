@@ -219,3 +219,32 @@
   font-variant-numeric: tabular-nums;
 }
 
+
+/* Leaflet surface tuning */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--muted);
+}
+.leaflet-container .leaflet-popup-content-wrapper,
+.leaflet-container .leaflet-tooltip {
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  font-size: 12px;
+}
+.leaflet-container .leaflet-popup-tip {
+  background: var(--card);
+}
+.leaflet-container .leaflet-tooltip::before {
+  display: none;
+}
+.leaflet-bar a,
+.leaflet-control-attribution {
+  background: var(--card) !important;
+  color: var(--muted-foreground) !important;
+}
+.leaflet-bar a {
+  color: var(--foreground) !important;
+  border-color: var(--border) !important;
+}
