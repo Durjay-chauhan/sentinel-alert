@@ -34,7 +34,7 @@ export const Route = createFileRoute("/ai-risk")({
 });
 
 function AiRiskPage() {
-  const [zoneId, setZoneId] = useState(zones[0].id);
+  const [zoneId, setZoneId] = useState(zones[0]!.id);
   const zone = zones.find((z) => z.id === zoneId)!;
   const [rainfall, setRainfall] = useState(zone.rainfall);
   const [soil, setSoil] = useState(zone.soilMoisture);

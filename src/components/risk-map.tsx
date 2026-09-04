@@ -38,10 +38,10 @@ export function RiskMap({
   height?: string;
   showLayers?: boolean;
 }) {
-  const [layers, setLayers] = useState(() =>
-    Object.fromEntries(LAYERS.map((l) => [l.id, l.on])) as Record<string, boolean>,
+  const [layers, setLayers] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(LAYERS.map((l) => [l.id, l.on])),
   );
-  const [selected, setSelected] = useState<RiskZone | null>(zones[0]);
+  const [selected, setSelected] = useState<RiskZone | null>(zones[0] ?? null);
 
   return (
     <div className={cn("panel relative overflow-hidden", className)}>
@@ -62,7 +62,7 @@ export function RiskMap({
           </defs>
           <path d="M0,52 C18,34 30,58 48,42 C66,26 80,50 100,36 L100,100 L0,100 Z" fill="url(#ridge)" opacity="0.75" />
           <path d="M0,72 C22,60 38,80 56,68 C74,56 88,74 100,64 L100,100 L0,100 Z" fill="oklch(0.88 0.05 150)" opacity="0.5" />
-          {layers.terrain &&
+          {layers["terrain"] &&
             [18, 30, 42, 54, 66, 78].map((y) => (
               <path
                 key={y}
@@ -72,16 +72,16 @@ export function RiskMap({
                 strokeWidth="0.25"
               />
             ))}
-          {layers.rain && (
+          {layers["rain"] && (
             <rect width="100" height="100" fill="oklch(0.5 0.13 245 / 0.16)" />
           )}
-          {layers.roads &&
+          {layers["roads"] &&
             roads.map((d) => (
               <path key={d} d={d} fill="none" stroke="oklch(0.35 0.02 260 / 0.55)" strokeWidth="0.7" strokeLinecap="round" />
             ))}
         </svg>
 
-        {layers.villages &&
+        {layers["villages"] &&
           villages.map((v, i) => (
             <div
               key={i}
@@ -91,7 +91,7 @@ export function RiskMap({
             />
           ))}
 
-        {layers.sensors &&
+        {layers["sensors"] &&
           sensors.map((s, i) => (
             <div
               key={i}
@@ -103,7 +103,7 @@ export function RiskMap({
             </div>
           ))}
 
-        {layers.zones &&
+        {layers["zones"] &&
           zones.map((z) => {
             const level = levelOf(z.riskScore);
             const active = selected?.id === z.id;

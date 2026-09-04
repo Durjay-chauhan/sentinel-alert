@@ -34,7 +34,7 @@ function priorityOf(score: number) {
 
 function PriorityPage() {
   const ranked = [...zones].sort((a, b) => b.riskScore - a.riskScore);
-  const [selected, setSelected] = useState(ranked[0]);
+  const [selected, setSelected] = useState(ranked[0]!);
 
   return (
     <AppShell
