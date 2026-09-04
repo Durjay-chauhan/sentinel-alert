@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AiRiskRouteImport } from './routes/ai-risk'
+import { Route as AlertsRouteImport } from './routes/alerts'
 import { Route as PriorityRouteImport } from './routes/priority'
 import { Route as RiskMapRouteImport } from './routes/risk-map'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const AiRiskRoute = AiRiskRouteImport.update({
   id: '/ai-risk',
   path: '/ai-risk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlertsRoute = AlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PriorityRoute = PriorityRouteImport.update({
@@ -38,12 +44,14 @@ const RiskMapRoute = RiskMapRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ai-risk': typeof AiRiskRoute
+  '/alerts': typeof AlertsRoute
   '/priority': typeof PriorityRoute
   '/risk-map': typeof RiskMapRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ai-risk': typeof AiRiskRoute
+  '/alerts': typeof AlertsRoute
   '/priority': typeof PriorityRoute
   '/risk-map': typeof RiskMapRoute
 }
@@ -51,20 +59,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/ai-risk': typeof AiRiskRoute
+  '/alerts': typeof AlertsRoute
   '/priority': typeof PriorityRoute
   '/risk-map': typeof RiskMapRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/ai-risk' | '/priority' | '/risk-map'
+  fullPaths: '/' | '/ai-risk' | '/alerts' | '/priority' | '/risk-map'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/ai-risk' | '/priority' | '/risk-map'
-  id: '__root__' | '/' | '/ai-risk' | '/priority' | '/risk-map'
+  to: '/' | '/ai-risk' | '/alerts' | '/priority' | '/risk-map'
+  id: '__root__' | '/' | '/ai-risk' | '/alerts' | '/priority' | '/risk-map'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AiRiskRoute: typeof AiRiskRoute
+  AlertsRoute: typeof AlertsRoute
   PriorityRoute: typeof PriorityRoute
   RiskMapRoute: typeof RiskMapRoute
 }
@@ -83,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/ai-risk'
       fullPath: '/ai-risk'
       preLoaderRoute: typeof AiRiskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alerts': {
+      id: '/alerts'
+      path: '/alerts'
+      fullPath: '/alerts'
+      preLoaderRoute: typeof AlertsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/priority': {
@@ -105,6 +122,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AiRiskRoute: AiRiskRoute,
+  AlertsRoute: AlertsRoute,
   PriorityRoute: PriorityRoute,
   RiskMapRoute: RiskMapRoute,
 }
