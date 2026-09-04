@@ -5,6 +5,7 @@ import { Ambulance, Hospital, Route as RouteIcon, Users } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { RiskBadge, riskColor } from "@/components/risk-ui";
 import { levelOf, zones } from "@/lib/mock-data";
+import { HIGHWAY, ROAD_STYLE, peopleAffected } from "@/components/road-ticker";
 
 export const Route = createFileRoute("/priority")({
   head: () => ({
